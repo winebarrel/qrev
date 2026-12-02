@@ -5,7 +5,7 @@ go 1.27.3
 require (
 	github.com/Masterminds/squirrel v1.5.4
 	github.com/alecthomas/kong v1.17.0
-	github.com/aws/aws-sdk-go-v2/config v1.33.25
+	github.com/aws/aws-sdk-go-v2/config v1.33.26
 	github.com/aws/aws-sdk-go-v2/feature/rds/auth v1.7.15
 	github.com/creack/pty v1.1.24
 	github.com/fatih/color v1.19.0
