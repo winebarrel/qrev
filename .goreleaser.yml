@@ -3,43 +3,13 @@ before:
   hooks:
     - go mod tidy
 builds:
-  - &build
-    id: darwin-amd64
-    main: ./cmd/qrev
+  - main: ./cmd/qrev
     env:
-      - CGO_ENABLED=1
-      - MACOSX_DEPLOYMENT_TARGET=13.0
-      - CC=o64-clang
-      - CXX=o64-clang++
+      - CGO_ENABLED=0
     ldflags:
       - -X main.version={{.Version}}
-    goos: [darwin]
-    goarch: [amd64]
-  - <<: *build
-    id: darwin-arm64
-    env:
-      - CGO_ENABLED=1
-      - MACOSX_DEPLOYMENT_TARGET=13.0
-      - CC=oa64-clang
-      - CXX=oa64-clang++
-    goos: [darwin]
-    goarch: [arm64]
-  - <<: *build
-    id: linux-amd64
-    env:
-      - CGO_ENABLED=1
-      - CC=x86_64-linux-gnu-gcc
-      - CXX=x86_64-linux-gnu-g++
-    goos: [linux]
-    goarch: [amd64]
-  - <<: *build
-    id: linux-arm64
-    env:
-      - CGO_ENABLED=1
-      - CC=aarch64-linux-gnu-gcc
-      - CXX=aarch64-linux-gnu-g++
-    goos: [linux]
-    goarch: [arm64]
+    goos: [darwin, linux]
+    goarch: [amd64, arm64]
 checksum:
   name_template: "checksums.txt"
 homebrew_casks:

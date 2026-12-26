@@ -285,7 +285,7 @@ func TestPlanCmd_CheckPsqlSyntaxErr(t *testing.T) {
 	cmd := &qrev.PlanCmd{Path: "*.sql", CheckPsql: true}
 	err := cmd.Run(options)
 
-	assert.ErrorContains(err, `syntax error: 20251013-new.sql: syntax error at or near "invalid4"`)
+	assert.ErrorContains(err, `syntax error: 20251013-new.sql: ERROR: syntax error at or near "invalid4" (SQLSTATE 42601)`)
 }
 
 func TestPlanCmd_WithExclude(t *testing.T) {

@@ -6,8 +6,8 @@ import (
 	"path/filepath"
 
 	sq "github.com/Masterminds/squirrel"
+	pgparser "github.com/bytebase/omni/pg/parser"
 	"github.com/fatih/color"
-	"github.com/winebarrel/psqlfmt"
 	"github.com/winebarrel/qrev/util"
 )
 
@@ -79,7 +79,7 @@ func (cmd *PlanCmd) Run(options *Options) error {
 				return fmt.Errorf("failed to read: %s: %w", f.Path, err)
 			}
 
-			_, err = psqlfmt.Format(q)
+			_, err = pgparser.Parse(q)
 
 			if err != nil {
 				return fmt.Errorf("syntax error: %s: %w", f.Path, err)

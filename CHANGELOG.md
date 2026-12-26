@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+* `plan --check-psql` parses SQL with [bytebase/omni](https://github.com/bytebase/omni) instead of libpg_query. It accepts PostgreSQL 18 syntax, and the error message now has the form `ERROR: ... (SQLSTATE 42601)`. psql meta-commands (e.g. `\getenv`) are no longer reported.
+
+* Build without cgo. The Linux binaries are statically linked.
+
 ## [0.7.2] - 2026-11-04
 
 * Build with Go 1.27.3, which rejects certificate chains through the compromised eMudhra intermediate CAs (CVE-2026-111943). The fix is compiled into the binary, so upgrade from earlier releases.
