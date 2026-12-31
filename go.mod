@@ -7,7 +7,7 @@ require (
 	github.com/alecthomas/kong v1.17.0
 	github.com/aws/aws-sdk-go-v2/config v1.34.6
 	github.com/aws/aws-sdk-go-v2/feature/rds/auth v1.7.24
-	github.com/creack/pty v1.1.24
+	github.com/creack/pty v1.1.25
 	github.com/fatih/color v1.19.0
 	github.com/go-sql-driver/mysql v1.11.0
 	github.com/jackc/pgx/v5 v5.14.1
